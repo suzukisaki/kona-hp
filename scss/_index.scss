@@ -1,0 +1,548 @@
+@use "./_mixin" as mx;
+@use "./base" as *;
+@use './_header-footer' as hf;
+
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    z-index: 9999;
+
+    img {
+        width: 500px;
+    }
+}
+
+//---------------------------------
+//FV
+//---------------------------------
+.fv {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+
+    @include mx.sp {
+        aspect-ratio: 16 / 13;
+    }
+
+    // 下層ページ用
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    img {
+        position: absolute;
+        width: 18%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+
+    }
+
+    .scroll {
+        display: block;
+        position: absolute;
+        height: 250px;
+        top: 60vh;
+        left: 40px;
+        z-index: 10;
+
+        &:before {
+            content: "SCROLL";
+            position: absolute;
+            display: block;
+            width: 1px;
+            height: 100%;
+            color: #fff;
+            font-size: 1.2rem;
+            line-height: 0.5;
+            writing-mode: vertical-rl;
+            text-indent: -70px;
+            background-color: $light-green;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        &:after {
+            content: "";
+            position: absolute;
+            display: block;
+            width: 1px;
+            height: 15px;
+            left: 4px;
+            bottom: 0;
+            background-color: $light-green;
+            -webkit-transform: rotate(30deg);
+            -ms-transform: rotate(30deg);
+            transform: rotate(30deg);
+            z-index: 100;
+        }
+    }
+}
+
+//---------------------------------
+//concept
+//---------------------------------
+.concept {
+    text-align: center;
+    padding-top: 150px;
+    border-top: solid 10px $green;
+
+    @include mx.sp {
+        padding-top: 100px;
+    }
+
+    .middle {
+        margin-bottom: 120px;
+
+        @include mx.sp {
+            margin-bottom: 70px;
+        }
+
+    }
+
+    .first-v2 {
+        margin: 0 auto;
+        width: 92vw;
+        height: 50vh;
+        position: relative;
+        background: url(/img/concept.png) center / cover no-repeat;
+
+        @include mx.sp {
+            height: 40vh;
+        }
+    }
+}
+
+//---------------------------------
+//product
+//---------------------------------
+.product {
+    ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        margin-bottom: 50px;
+
+        @include mx.sp {
+            grid-template-columns: 1fr;
+        }
+
+        li {
+            padding-bottom: 0;
+
+            a {
+                position: relative;
+                overflow: hidden;
+
+                img {
+                    display: block;
+                    width: 100%;
+                    transition: 0.6s ease;
+
+                    &:hover {
+                        scale: 1.05;
+                    }
+                }
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(0, 0, 0, 0);
+                    transition: 0.4s ease;
+                    pointer-events: none;
+                    background: rgba(0, 0, 0, 0.2);
+                }
+
+                &:hover::after {
+                    /* ← 暗さ調整 */
+                    background: rgba(0, 0, 0, 0.4);
+                    scale: 1.5;
+                }
+
+                .text {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    text-align: center;
+                    width: 100%;
+                    color: $white;
+
+                    .box-title {
+                        margin-bottom: 10px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//---------------------------------
+//onlineshop
+//---------------------------------
+.onlineshop {
+    .wrapper {
+        .section-title-online {
+            margin-bottom: 50px;
+            position: relative;
+
+            .section-title{
+                position: absolute;
+                  top: 40%;
+                  left: 50%;
+                  transform: translate( -50% , -50%); 
+                  color: $white;
+                  @include mx.sp {
+                    font-size:2rem;
+                  }
+                  
+            }
+        }
+
+        .middle {
+            padding-bottom: 100px;
+            position: relative;
+        }
+
+        .button {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            margin-bottom: 0;
+        }
+    }
+}
+
+//---------------------------------
+//news
+//---------------------------------
+.news {
+
+    ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 10px 25px;
+
+        @include mx.sp {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        li {
+
+            .text-wrap {
+                padding: 10px 5px;
+
+                .date {
+                    margin-bottom: 10px;
+                }
+
+                .comment {
+                    padding-bottom: 20px;
+                    border-bottom: 0.5px solid $green;
+                }
+
+                .button-box {
+                    text-align: right;
+
+                    .button-more {
+                        margin-top: 10px;
+                        position: relative;
+                        display: inline-block;
+                        cursor: pointer;
+                        letter-spacing: 0.3em;
+                        color: $black;
+
+                        &::after {
+                            content: "";
+                            position: absolute;
+                            bottom: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 1px;
+                            background: currentColor;
+                            transform: scaleX(0);
+                            transform-origin: left;
+                            transition: transform 0.3s ease;
+                        }
+
+                        &:hover::after {
+                            transform: scaleX(1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+//---------------------------------
+//concept-page
+//---------------------------------
+.concept-page {
+    .fv {
+        padding-top: 55%;
+        background-image: url(/img/concept_top.png);
+        position: relative;
+
+        @include mx.sp {
+            aspect-ratio: 4 / 1;
+        }
+
+        h1 {
+            color: $white;
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            @include mx.sp {
+                top: 40%;
+            }
+        }
+    }
+
+    .concept {
+        border-top: none;
+        padding-top: 0;
+    }
+
+    .concept-point {
+        text-align: center;
+
+        .point-column {
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 150px;
+
+            @include mx.sp {
+                display: block;
+                margin-bottom: 100px;
+            }
+
+            img {
+                width: 45%;
+
+                @include mx.sp {
+                    width: 100%;
+                }
+            }
+
+            .text-wrap {
+                width: 45%;
+
+                @include mx.sp {
+                    width: 100%;
+                    margin-bottom: 30px;
+                }
+            }
+
+            h2 {
+                border-top: 0.5px solid $black;
+                padding-top: 50px;
+
+                .small {
+                    margin-top: 5px;
+                    display: block;
+                }
+            }
+
+            .small {
+                margin-bottom: 20px;
+            }
+
+            &:last-child {
+                flex-direction: row-reverse;
+
+                dl {
+                    margin-bottom: 50px;
+                    padding-left: 15px;
+                    border-left: 5px solid $light-green;
+
+                    dt {
+                        display: inline-block;
+                        padding: 2px 10px;
+                        margin-bottom: 10px;
+                        @include mx.sp {
+                            padding-inline: 0;
+                        }
+                    }
+
+                    dd {
+                        margin-left: 10px;
+                        @include mx.sp {
+                            margin-left: 0px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+.box {
+    height: 65px;
+}
+
+//---------------------------------
+//product-page
+//---------------------------------
+.product-page {
+    .fv {
+        padding-top: 55%;
+        background-image: url(/img/product_top.png);
+        position: relative;
+
+        @include mx.sp {
+            aspect-ratio: 4 / 1;
+        }
+
+        h1 {
+            color: $white;
+            position: absolute;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            @include mx.sp {
+                top: 40%;
+            }
+        }
+    }
+
+    .product-column {
+        ul {
+            li {
+                display: grid;
+                grid-template-columns: 0.6fr 1fr;
+                gap: 80px;
+                margin-bottom: 100px;
+
+                @include mx.sp {
+                    grid-template-columns: 1fr;
+                    margin-bottom: 50px;
+                    gap: 30px;
+                }
+                h2 {
+                    span {
+                        display: block;
+                        padding-top: 5px;
+                    }
+                }
+
+                .comment {
+                    padding-bottom: 50px;
+                }
+
+                .button {
+                    letter-spacing: 0.5em;
+
+                    a {
+                        width: 130px;
+                        height: 35px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+//---------------------------------
+//onlineshop-page
+//---------------------------------
+.onlineshop-page {
+
+    .nav-guide {
+        padding-top: 140px;
+
+        @include mx.sp {
+            padding-top: 80px;
+        }
+    }
+
+    .onlineshop-column {
+        text-align: center;
+
+        h1 {
+            margin-bottom: 130px;
+
+            @include mx.tb {
+                margin-bottom: 70px;
+            }
+
+            @include mx.sp {
+                margin-bottom: 50px;
+            }
+        }
+
+        .nav-guide-onlineshop {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            font-family: $font-family-en2;
+            letter-spacing: 0.2em;
+
+            @include mx.sp {
+                justify-content: left;
+            }
+
+            li {
+                margin-right: 15px;
+                padding: 3px 30px;
+                border: 1.3px solid $black;
+
+                @include mx.sp {
+                    font-size: 1.2rem;
+                    margin: 0 10px 10px 0;
+                    padding: 3px 20px;
+                }
+            }
+        }
+
+        .onlineshop-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 50px 40px;
+            text-align: left;
+
+            @include mx.tb {
+                gap: 50px 20px;
+            }
+
+            @include mx.sp {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 15px;
+            }
+
+            li {
+                img {
+                    margin-bottom: 10px;
+                }
+
+                .price {
+                    font-family: $font-family-en2;
+                }
+            }
+        }
+    }
+}

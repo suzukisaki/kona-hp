@@ -1,0 +1,259 @@
+@use "./_mixin" as mx;
+@use "./base" as *;
+
+//---------------------------------
+//header
+//---------------------------------
+.header {
+    position: fixed;
+    background-color: transparent;
+    transition: all 0.8s ease;
+    width: 100%;
+    z-index: 10;
+
+    background-color: $white;
+    border-bottom: 3px solid $green;
+
+    .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 90px;
+        padding: 10px 50px;
+
+        @include mx.sp {
+            height: 65px;
+            padding: 5px 25px;
+        }
+
+        h1 {
+            width: 90px;
+            cursor: pointer;
+            align-items: center;
+
+            @include mx.sp {
+                width: 70px;
+            }
+
+            img {
+                display: block;
+            }
+        }
+
+        .hamburger_toggle {
+            cursor: pointer;
+            position: relative;
+            width: 35px;
+            height: 25px;
+            margin-left: 32px;
+
+            @include mx.sp {
+                height: 20px;
+            }
+
+            span {
+                position: absolute;
+                width: 100%;
+                height: 1px;
+                background-color: $green;
+
+                &:nth-child(1) {
+                    top: 0;
+                }
+
+                &:nth-child(2) {
+                    bottom: 0;
+                }
+            }
+        }
+
+    }
+
+    .menu-bg {
+        width: 100%;
+        height: 100vh;
+        visibility: hidden;
+        position: fixed;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+        background-color: rgba(40, 48, 50, 0.8);
+        transform: translateX(100%);
+        opacity: 0;
+        transition: 0.4s ease;
+    }
+
+    .hamburger-menu {
+        width: 30%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        right: 0;
+        padding: 150px 40px;
+        cursor: pointer;
+        background-color: $green;
+        transform: translateX(100%);
+        transition: 0.4s ease;
+
+        @include mx.tb {
+            width: 100%;
+            height: 100%;
+            flex-direction: column-reverse;
+        }
+
+        @include mx.sp {
+            width: 100%;
+            height: 100%;
+        }
+
+        &::after {
+            width: 35px;
+            height: 1.5px;
+            content: "";
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            background-color: $white;
+            transform: rotate(45deg);
+
+            @include mx.tb {
+                top: 40px;
+                right: 30px;
+            }
+        }
+
+        &::before {
+            width: 35px;
+            height: 1.5px;
+            content: "";
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            background-color: $white;
+            transform: rotate(-45deg);
+
+            @include mx.tb {
+                top: 40px;
+                right: 30px;
+            }
+        }
+
+        h1 {
+            width: 120px;
+            cursor: pointer;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .navi {
+            font-family: $font-family-en2;
+            font-weight: normal;
+            letter-spacing: 0.28em;
+            padding-block: 30px;
+            margin-bottom: 30px;
+            border-block: 0.8px solid $white;
+            font-weight: $fw-medium;
+
+            li {
+                margin-bottom: 10px;
+
+                a {
+                    color: $white;
+                }
+            }
+        }
+
+        .link {
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            padding-bottom: 15px;
+
+            img {
+                width: 35px;
+            }
+        }
+    }
+
+    &.active {
+        .menu-bg {
+            visibility: visible;
+            transform: translateX(0);
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hamburger-menu {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: all;
+            z-index: 2;
+        }
+    }
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.header.is-scrolled {
+    background-color: rgba(242, 245, 237, 1);
+    border-bottom: 4px solid $green;
+}
+
+//---------------------------------
+//footer
+//---------------------------------
+footer {
+    background-color: $green;
+
+    .footer-left {
+
+        padding: 50px 0;
+
+        @include mx.sp {
+            padding: 20px 0 50px;
+        }
+
+        h1 {
+            width: 150px;
+            cursor: pointer;
+            margin-bottom: 40px;
+            @include mx.sp {
+                width: 120px;
+                margin-bottom: 20px;
+            }
+    
+        }
+
+        .navi {
+            font-family: $font-family-en2;
+            font-weight: normal;
+            letter-spacing: 0.28em;
+            margin-bottom: 20px;
+            padding-top: 20px;
+            border-top: 0.8px solid $white;
+
+            li {
+                margin-bottom: 10px;
+
+                a {
+                    color: $white;
+                    @include mx.sp {
+                        font-size: 1.5rem;
+                    }
+                }
+            }
+        }
+
+        .link {
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            padding-top: 20px;
+            border-top: 0.8px solid $white;
+
+            img {
+                width: 35px;
+            }
+        }
+    }
+}

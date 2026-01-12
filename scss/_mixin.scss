@@ -1,0 +1,26 @@
+$tb-1100: 1100px;
+$tb: 950px;
+$sp: 650px;
+$sp-se: 380px;
+
+@mixin tb-1100 {
+    @media (max-width: $tb-1100) {
+        @content;
+    }
+}
+
+@mixin tb {
+    @media (max-width: $tb) {
+        @content;
+    }    
+}
+@mixin sp {
+    @media (max-width: $sp) {
+        @content;
+    }    
+}
+@mixin sp-se {
+    @media (max-width: $sp-se) {
+        @content;
+    }    
+}
